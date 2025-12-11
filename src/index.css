@@ -1,0 +1,177 @@
+:root {
+  /* Typography */
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Atlassian-inspired tokens */
+  --color-primary: #0052CC; /* Blue 500 */
+  --color-primary-hover: #1D7AFC; /* Blue 600 */
+  --color-accent: #2684FF; /* Blue 400 */
+  --color-bg: #F7F8F9; /* N10 */
+  --color-surface: #FFFFFF;
+  --color-text: #091E42; /* N800 */
+  --color-muted: #5E6C84; /* N500 */
+  --color-border: #DFE1E6; /* N30 */
+  --radius: 8px;
+  --shadow: 0 1px 2px rgba(9, 30, 66, 0.15);
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+a:hover { color: var(--color-primary-hover); }
+
+.container {
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 100vh;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 12px 8px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  overflow: hidden;
+}
+.sidebar a {
+  color: #fff;
+  opacity: 0.92;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  font-size: 20px;
+}
+.sidebar a.active { background: rgba(255,255,255,0.15); opacity: 1; }
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.input {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 14px;
+}
+.input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(38,132,255,0.2); }
+
+.btn {
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: var(--color-primary-hover); }
+.btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+}
+.btn-secondary:hover { border-color: var(--color-primary); }
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.kanban-column { border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
+.kanban-column h3 { padding: 12px; margin: 0; border-bottom: 1px solid var(--color-border); }
+.kanban-column ul { list-style: none; padding: 12px; margin: 0; }
+
+/* Oculta a barra de scroll horizontal interna do quadro, mantendo a rolagem */
+.kanban-board { overflow-x: auto; }
+
+h1,h2,h3 { color: var(--color-text); }
+small { color: var(--color-muted); }
+
+/* Overrides para layout com sidebar fixo e conteúdo rolável */
+.sidebar { box-sizing: border-box; }
+.layout .container {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+/* Padrão de página: ocupa 100% do espaço disponível e tem padding interno */
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Kanban: cards de tamanho uniforme */
+.kanban-card {
+  height: 86px; /* altura fixa para uniformidade */
+  box-sizing: border-box;
+  padding: 8px; /* garante que altura total = 86px */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.kanban-card-title {
+  overflow: hidden;
+  text-overflow: ellipsis; /* adiciona "..." quando necessário */
+  white-space: nowrap; /* mantém apenas uma linha */
+}
+
+/* Skeleton loading */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #ECEFF3 25%, #F7F8F9 37%, #ECEFF3 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
